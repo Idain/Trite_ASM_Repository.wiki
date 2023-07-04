@@ -1,4 +1,4 @@
-The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only store 16 slots (and 13 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
+The original games have an internal database for the waveforms used by channel 3, but this "wavetable" can only has 16 slots (and 13 are being used), way too few for an aspiring Game Boy chiptune artist. This tutorial explains how to add more wavetables and new music commands to let the music engine use those extra waveforms.
 
 (Code kindly written by Rangi).
 
@@ -293,12 +293,10 @@ We have functions to load a wavetable index in a WRAM variable while also adjust
 
 Now you just need to add extra waveforms below the 16 that already exist in the game! As Rangi explained:
 
-
-
 > Each wave sample still has its index from 0-15, but also its table from 0-15; these combine to allow waveforms 0-255. The current wavetable defaults to 0.
 >
 > New commands (only for use in channel 3):
 >
-> - `wavetable N` sets the current wave table to N. Every `intensity X` or `notetype T, X` command will then be relative to that table.
+> - `wavetable N` sets the current wave table to N. Every `volume_envelope A, B` (`intensity X` in older versions of pokecrystal) or `notetype T, X` command will then be relative to that table.
 > - `waveform N, X` is like `wavetable N` + `intensity X`.
 > - `wavetype N, T, X` is like `wavetable N` + `notetype T, X`.
